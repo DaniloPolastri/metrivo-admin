@@ -12,11 +12,13 @@ Painel privado para o responsável pela venda. O cadastro libera Drop, Prep ou o
 4. Bloquear interrompe o acesso à operação, inclusive o uso dos produtos pelos usuários vinculados. Os cadastros individuais continuam intactos. Desbloquear preserva os produtos e gera novo convite se a conta aguardava senha. Os processos de estoque, cobrança e conciliação em segundo plano não são cancelados pelo bloqueio.
 5. Excluir exige digitar o e-mail. A exclusão é lógica, desabilita os produtos, inutiliza a senha, revoga a sessão e libera o e-mail. O registro histórico fica vinculado ao identificador original. Um novo cadastro com o mesmo e-mail não herda os dados anteriores. O painel não restaura contas excluídas.
 
+Em **Configurações → Segurança**, altere a senha ou o e-mail, troque o autenticador e encerre as sessões. Confirme com a senha atual e um código ainda não usado. Se acabou de entrar, aguarde o próximo código. A troca do autenticador só é concluída após validar um código do novo dispositivo. Mudanças de segurança e a opção de encerrar sessões exigem um novo login. O histórico mostra os últimos 50 eventos administrativos de acesso e segurança.
+
 ## PostgreSQL compartilhado
 
 | Schema | Responsabilidade |
 | --- | --- |
-| `admin` | Sessões administrativas, limite de tentativas, contador do autenticador, convites, histórico e interface de acesso restrita aos fornecedores |
+| `admin` | Conta administrativa, sessões, limite de tentativas, autenticador, convites, histórico e interface de acesso restrita aos fornecedores |
 | `drop` | Perfil e credencial compartilhados, sessões de fornecedor e autorização do Drop |
 | `prep` | Autorização do Prep e modelos de preço |
 | `hub` | Passagens de uso único entre os painéis |
@@ -28,7 +30,7 @@ O schema administrativo não duplica credenciais dos fornecedores. O login do ad
 1. Antes de atualizar, faça backup do banco e valide a sequência em uma base de teste. Aplique `npm run db:migrate` no Drop até a migração 033, incluindo a base de demonstração se configurada. Os fornecedores existentes mantêm o Drop. Aplique as migrações do Prep. Publique as versões correspondentes de Hub, Drop e Prep antes de liberar o Admin.
 2. Com Node 24, rode `npm ci` neste repositório. Usando a conexão do proprietário do banco em um ambiente de migração, execute `npm run db:migrate` e depois `psql -v ON_ERROR_STOP=1 -f scripts/permissoes.sql` com PGHOST, PGDATABASE, PGUSER e autenticação configurados para a mesma base. O script cria o grupo sem login `metrivo_admin_runtime`.
 3. Crie um login PostgreSQL dedicado e sem outros privilégios. Em psql, execute `CREATE ROLE metrivo_admin_web LOGIN IN ROLE metrivo_admin_runtime;` e use `\password metrivo_admin_web` para definir uma senha exclusiva sem gravá-la no histórico. Use somente essa conexão privada em `DATABASE_URL` no serviço web. Preserve a separação dos usuários do banco. Serviços com credenciais de proprietário ou superusuário podem ler outros schemas.
-4. Em um terminal interativo privado, execute `npm run admin` uma vez. Guarde a senha gerada no gerenciador e cadastre a chave no autenticador TOTP (SHA1, 6 dígitos, 30 segundos). Configure `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` e `ADMIN_TOTP_SECRET` apenas no serviço Admin. A aplicação aceita um administrador. Para recuperação, repita a geração e substitua os dois segredos no serviço. Isso invalida as sessões anteriores.
+4. Em um terminal interativo privado, execute `npm run admin` uma vez. Guarde a senha gerada no gerenciador e cadastre a chave no autenticador TOTP (SHA1, 6 dígitos, 30 segundos). Configure `ADMIN_ENCRYPTION_KEY` como segredo permanente do serviço. Na primeira inicialização com a tabela `admin.conta` vazia, o serviço importa `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` e `ADMIN_TOTP_SECRET`. Depois desse passo a conta fica no PostgreSQL e essas três variáveis podem ser removidas. Guarde a chave de criptografia junto à estratégia de recuperação dos backups. Atualizar as variáveis de instalação não redefine uma conta existente.
 5. Crie **Admin-metrivo** no projeto Metrivo a partir do repositório metrivo-admin. Configure `ADMIN_URL=https://admin.metrivo.com.br`, `HUB_URL=https://hub.metrivo.com.br`, o domínio personalizado e os registros fornecidos pelo Railway. Inicie com `npm start` e verifique `/health`. Use HTTPS e preserve o cabeçalho Origin. O link público usa `/ativar`, os recursos estáticos e `POST /api/ativar`. Restrições adicionais de rede para acesso administrativo devem preservar essas rotas.
 6. Teste um convite e a revogação. Para reverter, desative primeiro o Admin e mantenha as verificações de acesso dos produtos enquanto houver fornecedores com acesso parcial. Não remova as colunas de autorização.
 

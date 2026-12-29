@@ -9,6 +9,7 @@ console.log(
   'Guarde a senha no seu gerenciador e adicione a chave TOTP ao autenticador (SHA1, 6 dígitos, 30 s).',
 )
 console.log('Senha gerada', senha)
-console.log('Configure estes dois segredos no serviço Admin')
+console.log('Configure estes segredos apenas na instalação inicial do Admin')
+console.log('ADMIN_ENCRYPTION_KEY=' + randomBytes(32).toString('hex'))
 console.log('ADMIN_PASSWORD_HASH=' + (await hashSenha(senha)))
 console.log('ADMIN_TOTP_SECRET=' + secret.base32)

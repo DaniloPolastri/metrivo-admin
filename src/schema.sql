@@ -8,6 +8,21 @@ create table if not exists admin.sessao (
   identidade text not null,
   vence timestamptz not null
 );
+-- Uma única conta administrativa, sem vínculo com os perfis do fornecedor.
+create table if not exists admin.conta (
+  unica boolean primary key default true check (unica),
+  email text not null,
+  senha_hash text not null,
+  totp_cifrado text not null,
+  identidade text not null,
+  fator text not null
+);
+create table if not exists admin.troca_totp (
+  sessao text primary key references admin.sessao(hash) on delete cascade,
+  desafio text not null,
+  totp_cifrado text not null,
+  vence timestamptz not null
+);
 create table if not exists admin.limite (
   chave text primary key,
   tentativas integer not null,
@@ -29,6 +44,7 @@ create table if not exists admin.evento (
   acao text not null,
   em timestamptz not null default clock_timestamp()
 );
+create index if not exists evento_acesso on admin.evento(id desc) where fornecedor is null;
 create index if not exists evento_fornecedor on admin.evento(fornecedor,id desc);
 
 -- A aplicação não recebe perfis de vendedores, nem os hashes das senhas.

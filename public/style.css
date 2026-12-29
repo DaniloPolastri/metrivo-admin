@@ -408,6 +408,40 @@ dialog .linha {
 dialog h2 {
   font-size: 22px;
 }
+.seguranca {
+  margin-top: 28px;
+}
+.seguranca h2 {
+  margin-bottom: 12px;
+}
+.seguranca > p {
+  margin: -4px 0 14px;
+}
+.seguranca .tabela > p {
+  padding: 16px;
+}
+.seguranca-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 16px 22px;
+}
+.seguranca-linha + .seguranca-linha {
+  border-top: 1px solid var(--line);
+}
+.seguranca-linha small {
+  overflow-wrap: anywhere;
+}
+.seguranca-linha button {
+  border: 1px solid var(--line);
+}
+.qr {
+  place-self: center;
+  max-width: 100%;
+  height: auto;
+}
 .acoes {
   display: flex;
   flex-wrap: wrap;
@@ -474,6 +508,7 @@ dialog h2 {
     display: flex;
     grid-row: 2;
     grid-column: span 2;
+    flex-wrap: wrap;
   }
   .conta {
     grid-area: 1/2;

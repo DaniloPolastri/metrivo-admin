@@ -57,7 +57,7 @@ function enviar(form, fn) {
     }
   }
 }
-function login(codigo) {
+function login(codigo, email = '', avisoLogin = '') {
   clearTimeout(expira)
   dados = null
   modal.close()
@@ -65,8 +65,8 @@ function login(codigo) {
   app.className = 'entrada'
   app.innerHTML = `<main class="login">${marca}
     <h1>${codigo ? 'Defina sua senha' : 'Metrivo Admin'}</h1>
-    <p>${codigo ? 'Use de 12 a 128 caracteres para acessar o Hub.' : 'Acesso exclusivo da administração'}</p>
-    <form>${codigo ? '' : campoEmail()}
+    <p>${codigo ? 'Use de 12 a 128 caracteres para acessar o Hub.' : esc(avisoLogin || 'Acesso exclusivo da administração')}</p>
+    <form>${codigo ? '' : campoEmail(email)}
       <label>${codigo ? 'Nova senha' : 'Senha'}<input name="senha" type="password" required minlength="12" maxlength="128" autocomplete="${codigo ? 'new' : 'current'}-password"></label>
       ${
         codigo
@@ -107,25 +107,30 @@ const opcoes = (lista, atual) =>
 function pagina() {
   if (!dados) return
   const historico = location.hash === '#historico'
+  const configuracoes = location.hash === '#configuracoes'
   const ativo = (cond) => (cond ? 'aria-current="page"' : '')
   app.className = 'painel'
   app.innerHTML = `<aside>${marca}
-    <nav><a href="#fornecedores" ${ativo(!historico)}>${icon('empresas')}Fornecedores</a>
-    <a href="#historico" ${ativo(historico)}>${icon('historico')}Histórico</a></nav>
+    <nav><a href="#fornecedores" ${ativo(!historico && !configuracoes)}>${icon('empresas')}Fornecedores</a>
+    <a href="#historico" ${ativo(historico)}>${icon('historico')}Histórico</a>
+    <a href="#configuracoes" ${ativo(configuracoes)}>${icon('senha')}Configurações</a></nav>
     <div class="conta"><span class="avatar">${esc(dados.email[0].toUpperCase())}</span><div>Administrador<small>${esc(dados.email)}</small></div>
     <button data-acao="sair" aria-label="Sair" title="Sair">${icon('sair')}</button></div>
     </aside><header>Metrivo Admin<span>${icon('data')}${datas(Date.now(), { dateStyle: 'long' })}</span></header>
     <main>${
-      historico
-        ? historicoHtml()
-        : `<div class="linha"><h1>Fornecedores</h1>
+      configuracoes
+        ? segurancaHtml()
+        : historico
+          ? historicoHtml()
+          : `<div class="linha"><h1>Fornecedores</h1>
       <button class="primary" data-acao="criar">${icon('mais')}Novo fornecedor</button></div>
       <div class="filtros"><label class="busca">${icon('busca')}<input aria-label="Buscar" name="busca" type="search" placeholder="Buscar por nome ou e-mail" value="${esc(filtros.busca)}"></label>
       <select aria-label="Produto" name="produto"><option value="">Todos os produtos</option>${opcoes(['Drop', 'Prep'], filtros.produto)}</select>
       <select aria-label="Status" name="status"><option value="">Todos os status</option>${opcoes(['Ativo', 'Pendente', 'Convite vencido', 'Bloqueado'], filtros.status)}</select></div>
       <div id="lista"></div>`
     }</main>`
-  if (!historico) {
+  if (configuracoes) carregarAcessos(app.querySelector('#acessos'))
+  else if (!historico) {
     app.querySelector('.filtros').oninput = ({ target: t }) => {
       filtros[t.name] = t.value
       lista()
@@ -133,6 +138,119 @@ function pagina() {
     lista()
   }
 }
+
+function segurancaHtml() {
+  const opcoes = [
+    ['senha', 'Senha', 'Altere a senha da sua conta administrativa.', 'Alterar senha'],
+    ['email', 'E-mail de acesso', dados.email, 'Alterar e-mail'],
+    ['iniciar-totp', 'Autenticador', 'Use um código de seis dígitos em cada login.', 'Trocar autenticador'],
+    ['revogar', 'Sessões', 'Saia do Admin em todos os dispositivos.', 'Encerrar todas as sessões'],
+  ]
+  return `<h1>Configurações</h1>
+    <section class="seguranca" aria-labelledby="seguranca-titulo">
+      <h2 id="seguranca-titulo">Segurança</h2>
+      <div class="tabela">${opcoes
+        .map(
+          ([acao, titulo, detalhe, rotulo]) => `
+        <div class="seguranca-linha">
+          <div><strong>${titulo}</strong><small>${esc(detalhe)}</small></div>
+          <button type="button" data-seguranca="${acao}">${rotulo}${icon('seta')}</button>
+        </div>`,
+        )
+        .join('')}</div>
+    </section>
+    <section class="seguranca" aria-labelledby="acessos-titulo">
+      <h2 id="acessos-titulo">Histórico de acessos</h2>
+      <p>Últimos 50 eventos de segurança em horário de Brasília.</p>
+      <div class="tabela" id="acessos" aria-live="polite"><p>Carregando…</p></div>
+    </section>`
+}
+
+async function carregarAcessos(destino) {
+  try {
+    const { eventos } = await api('seguranca')
+    destino.innerHTML =
+      eventos
+        .map(
+          ({ em, acao, autor }) => `
+      <div class="evento"><span>${datas(em, { dateStyle: 'short', timeStyle: 'short' })}</span>
+        <strong>${esc(acao)}</strong><span>${esc(autor)}</span></div>`,
+        )
+        .join('') || '<p>Nenhum evento registrado.</p>'
+  } catch (e) {
+    destino.textContent = e.message
+  }
+}
+
+const campoCodigo = (rotulo) =>
+  `<label>${rotulo}<input name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>`
+
+function concluirSeguranca(email, acao) {
+  const mensagens = {
+    senha: 'Senha alterada. Entre com a nova senha.',
+    email: 'E-mail alterado. Entre com o novo e-mail.',
+    'confirmar-totp': 'Autenticador atualizado. Use o próximo código do novo autenticador.',
+    revogar: 'Todas as sessões administrativas foram encerradas.',
+  }
+  login(undefined, email, mensagens[acao])
+}
+
+function modalSeguranca(acao) {
+  const titulos = {
+    senha: 'Alterar senha',
+    email: 'Alterar e-mail',
+    'iniciar-totp': 'Trocar autenticador',
+    revogar: 'Encerrar todas as sessões',
+  }
+  let campos = ''
+  if (acao === 'senha')
+    campos = `
+    <label>Nova senha<input name="novaSenha" type="password" autocomplete="new-password" required minlength="16" maxlength="128"></label>
+    <label>Confirme a nova senha<input name="confirmar" type="password" autocomplete="new-password" required minlength="16" maxlength="128"></label>`
+  if (acao === 'email')
+    campos =
+      '<label>Novo e-mail<input name="email" type="email" autocomplete="off" required maxlength="254"></label>'
+  const aviso =
+    acao === 'iniciar-totp'
+      ? 'O autenticador atual funciona até você confirmar o novo.'
+      : 'Ao confirmar, você precisará entrar de novo em todos os dispositivos.'
+  abrir(
+    titulos[acao],
+    `<p>${aviso}</p>
+    <label>Senha atual<input name="senha" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+    ${campos}${campoCodigo('Código do autenticador atual')}
+    <button class="primary">${acao === 'iniciar-totp' ? 'Gerar QR Code' : 'Confirmar'}</button>`,
+    async (d) => {
+      if (acao === 'senha' && d.novaSenha !== d.confirmar) throw Error('As senhas precisam ser iguais.')
+      const resultado = await api('seguranca', {
+        acao,
+        senha: d.senha,
+        codigo: d.codigo,
+        novaSenha: d.novaSenha,
+        email: d.email,
+      })
+      if (acao === 'iniciar-totp') configurarTotp(resultado)
+      else concluirSeguranca(resultado.email, acao)
+    },
+  )
+}
+
+function configurarTotp({ qr, segredo, desafio }) {
+  abrir(
+    'Configurar novo autenticador',
+    `
+    <p>No aplicativo, toque em + e escaneie o QR Code. Se preferir, insira a chave manualmente e escolha “Baseado em tempo”. A configuração vence em cinco minutos.</p>
+    <img class="qr" src="${esc(qr)}" width="224" height="224" alt="QR Code para cadastrar o Metrivo Admin">
+    <label>Chave de configuração<input readonly value="${esc(segredo)}"></label>
+    ${campoCodigo('Código do novo autenticador')}
+    <button class="primary">Ativar novo autenticador</button>`,
+    async ({ codigo }) => {
+      const { email } = await api('seguranca', { acao: 'confirmar-totp', desafio, codigo })
+      concluirSeguranca(email, 'confirmar-totp')
+    },
+  )
+}
+
 function historicoHtml() {
   return `<h1>Histórico</h1><p>Últimos 200 registros em horário de Brasília</p>
     <div class="tabela">${
@@ -252,7 +370,8 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('button')
   if (!b || !dados || b.closest('[aria-busy="true"]')) return
   const { acao, id, alvo } = b.dataset
-  if (id) editar(dados.fornecedores.find((f) => f.id === id))
+  if (b.dataset.seguranca) modalSeguranca(b.dataset.seguranca)
+  else if (id) editar(dados.fornecedores.find((f) => f.id === id))
   else if (alvo)
     confirmar(
       acao,
