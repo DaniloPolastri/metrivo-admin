@@ -1,0 +1,18 @@
+{
+  "name": "metrivo-admin",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local src/server.mjs",
+    "db:migrate": "node --env-file-if-exists=.env.local src/migrate.mjs",
+    "admin": "node scripts/admin.mjs",
+    "test": "node --env-file-if-exists=.env.test --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "otpauth": "9.6.0",
+    "pg": "8.23.1"
+  }
+}

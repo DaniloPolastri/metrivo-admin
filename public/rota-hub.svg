@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#fff"/>
+      <stop offset=".7" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edges"><rect width="1440" height="800" fill="url(#fade)"/></mask>
+    <pattern id="streets" width="384" height="192" patternUnits="userSpaceOnUse" x="48" y="24">
+      <path d="M192 8 368 96 192 184 16 96Z M0 88 176 0M208 0l176 88M384 104l-176 88M176 192 0 104"
+        stroke="#e5e5df"/>
+      <path d="M0 0l384 192M0 192 384 0" stroke="#fff" stroke-width="10"/>
+    </pattern>
+    <pattern id="windows" width="17" height="22" patternUnits="userSpaceOnUse">
+      <path fill="#d2d4d0" d="M3 5h11v12H3z"/>
+      <path stroke="#babdb8" d="M3 17V5h11"/>
+      <path stroke="#fff" d="M3 18h12"/>
+    </pattern>
+    <pattern id="panels" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path stroke="#dddfdb" d="M2 0v10"/>
+    </pattern>
+    <g id="tree">
+      <ellipse cy="-1" rx="14" ry="6" fill="#dedfd9"/>
+      <path d="M0-25V0" stroke="#a6aca3" stroke-width="2"/>
+      <path d="M0-48c-8 0-13 19-13 27a13 13 0 0 0 26 0C13-29 8-48 0-48Z" fill="#d5dbd1" stroke="#c2c9bf"/>
+      <path d="M-2-47C6-39 8-16-4-9c10 3 17-5 17-12 0-9-5-27-15-26" fill="#c3cbbf"/>
+    </g>
+    <g id="copse">
+      <use href="#tree" transform="translate(-22 -10) scale(.8)"/>
+      <use href="#tree"/>
+      <use href="#tree" transform="translate(19 -10) scale(.6)"/>
+    </g>
+    <g id="pallet" stroke="#b9b9af" stroke-width="1">
+      <path d="M0 0l22-11 22 11-22 11Z" fill="#fffcf6"/>
+      <path d="M0 0l22 11v22L0 22Z" fill="#ece9df"/>
+      <path d="M44 0 22 11v22l22-11Z" fill="#d8d6ce"/>
+      <path d="M9 5 31-6l5 2-22 11v9l-5-2z" fill="#ff8043" stroke="none"/>
+      <path d="m26 15 10-5v6l-10 5Z" fill="white" stroke="none"/>
+    </g>
+    <g id="depot" stroke="#bcbdb7">
+      <path d="M-5 74 126 142 306 52 172-14Z" fill="#dedfd9" stroke="none"/>
+      <g transform="matrix(1 .5 0 1 0 0)">
+        <path d="M0 0h120v76H0Z" fill="#f8f9f6"/>
+        <path d="M0 0h120v76H0Z" fill="url(#panels)"/>
+        <path d="M0 10h120v6H0Z" fill="#fa591c" stroke="none"/>
+        <path transform="translate(37 29)" fill="#fa591c" stroke="none" d="M0 30 10 2h8l4 11 4-11h8l10 28h-9L30 15l-5 15h-6l-5-15-5 15Z"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 120 60)">
+        <path d="M0 0h164v76H0Z" fill="#e0e1db"/>
+        <path d="M0 10h164v6H0Z" fill="#de4910" stroke="none"/>
+        <g id="bay">
+          <path d="M16 76V34h34v42Z" fill="#f9f9f7" stroke="#a6a8a2" stroke-width="2"/>
+          <path d="M17 41h32m-32 7h32m-32 7h32m-32 7h32m-32 7h32"/>
+          <path d="M24 27h18" stroke="#b5b6b0" stroke-width="4"/>
+        </g>
+        <use href="#bay" x="49"/><use href="#bay" x="98"/>
+      </g>
+      <path fill="#fff" d="M0 0 164-82 284-22 120 60Z"/>
+      <path d="M12 0 164-76 272-22 120 54Z" fill="#f5f5f2" stroke="#e0e1dc"/>
+      <g id="sky">
+        <path d="M47-8 159-64 175-56 63 0Z" fill="#fff"/>
+        <path d="M63 0v4l112-56v-4Z" fill="#d8dad5"/>
+        <path d="M47-8v4l16 8V0Z" fill="#ededeb"/>
+        <path d="M75-22l16 8m12-22 16 8m12-22 16 8" stroke="#dedfd9"/>
+      </g>
+      <use href="#sky" x="32" y="16"/><use href="#sky" x="64" y="32"/>
+    </g>
+    <g id="block" stroke="#c9cbc5">
+      <path fill="#dedfd9" stroke="none" d="m0 0 87 44L178-2l-87-43Z"/>
+      <g transform="matrix(1 .5 0 1 0 -112)">
+        <path fill="#fbfbf9" d="M0 0h85v112H0Z"/>
+        <path fill="url(#windows)" d="M8 8h69v96H8Z" stroke="none"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 85 -69.5)">
+        <path fill="#e7e8e4" d="M0 0h68v112H0Z"/>
+        <path fill="url(#windows)" d="M8 8h52v96H8Z" stroke="none"/>
+      </g>
+      <path fill="#fff" d="M0-112 68-146l85 42.5-68 34Z"/>
+      <path fill="#f1f2ef" d="M12-112 68-140 141-103.5 85-75.5Z"/>
+      <path fill="white" d="m44-119 23-11 23 11-23 12Z"/>
+      <path fill="#edefec" d="M44-119v9l23 12v-9Z"/>
+      <path fill="#dddeda" d="M67-107v9l23-12v-9Z"/>
+    </g>
+    <g id="tire" transform="rotate(-23)" fill="#535452">
+      <ellipse rx="6" ry="9"/><ellipse rx="3" ry="5" fill="#deded9"/>
+    </g>
+    <g id="truck">
+      <path d="m0 36 79 40 59-30-77-39Z" fill="#d7d7d1"/>
+      <path d="m0 0 43-22 56 28-43 22Z" fill="#ff9b68"/>
+      <path d="m0 0 56 28v37L0 37Z" fill="#fa591c"/>
+      <path d="M56 28 99 6v37L56 65Z" fill="#c74008"/>
+      <path transform="matrix(.52 .26 0 .52 17 18)" fill="#fff" d="M0 30 10 2h8l4 11 4-11h8l10 28h-9L30 15l-5 15h-6l-5-15-5 15Z"/>
+      <path d="m60 33 42-21 10 5-42 21Z" fill="white" stroke="#c9cac5"/>
+      <path d="m70 38 42-21 9 16-42 21Z" fill="#626564"/>
+      <path d="m60 33 10 5 9 16 7 4v17L60 62Z" fill="#fff" stroke="#b9bbb7"/>
+      <path d="m64 39 5 3 5 10-10-5Z" fill="#7a7c78"/>
+      <path d="m79 54 42-21 7 4-42 21Z" fill="white" stroke="#c9cac5"/>
+      <path d="m86 58 42-21v17L86 75Z" fill="#d7d9d4" stroke="#b9bbb7"/>
+      <path d="m96 59 22-11v5L96 64Z" fill="#616361"/>
+      <path d="m89 62 5-2m27-14 5-2" stroke="#fff" stroke-width="3"/>
+      <use href="#tire" x="13" y="42"/><use href="#tire" x="67" y="68"/>
+    </g>
+    <g id="pin">
+      <ellipse rx="26" ry="11" fill="#ffdbc9"/>
+      <ellipse rx="14" ry="6" fill="#faab82"/>
+      <path d="M0-2S-32-39-32-59a32 32 0 1 1 64 0C32-39 0-2 0-2Z" fill="#fa591c"/>
+      <circle cy="-59" r="12" fill="white"/>
+    </g>
+  </defs>
+
+  <g mask="url(#edges)">
+    <rect width="1440" height="800" fill="url(#streets)"/>
+    <g opacity=".58">
+      <use href="#block" transform="translate(-55 212) scale(.8)"/>
+      <use href="#copse" x="64" y="227"/>
+      <use href="#block" transform="translate(352 245) scale(.62)"/>
+      <use href="#tree" x="458" y="225"/>
+      <use href="#depot" transform="translate(-128 512) scale(.89)"/>
+      <use href="#tree" x="113" y="562"/>
+      <use href="#block" transform="translate(248 690) scale(.8)"/>
+      <use href="#copse" x="383" y="673"/>
+      <use href="#depot" transform="translate(928 153) scale(.74)"/>
+      <use href="#tree" x="1152" y="187"/>
+      <use href="#block" transform="translate(1374 229) scale(.93)"/>
+      <use href="#block" transform="translate(1002 616) scale(.56)"/>
+      <use href="#copse" x="1176" y="655"/>
+      <use href="#block" transform="translate(1379 644) scale(.83)"/>
+    </g>
+    <path d="M23 322 250 208l202 101L225 423ZM1068 490l173-87 193 96-173 87Z" fill="#ededE8" stroke="#dfdfd9"/>
+    <path d="m128 516 116-58 93 47-116 58zM1040 295l94-47 62 31-94 47z" fill="#e9ede5"/>
+    <use href="#copse" x="171" y="521"/>
+    <use href="#tree" x="224" y="512"/>
+    <use href="#tree" x="82" y="369"/>
+    <use href="#tree" transform="translate(60 360) scale(.8)"/>
+    <use href="#depot" x="94" y="256"/>
+    <use href="#copse" x="405" y="296"/>
+    <use href="#pallet" transform="translate(235 365) scale(.66)"/>
+    <use href="#pallet" transform="translate(256 375) scale(.75)"/>
+    <use href="#pallet" transform="translate(236 385) scale(.75)"/>
+
+    <use href="#block" transform="translate(1208 282) scale(1.06)"/>
+    <use href="#block" transform="translate(1304 310) scale(.68)"/>
+    <use href="#copse" x="1397" y="369"/>
+    <use href="#copse" x="1120" y="298"/>
+    <use href="#tree" x="1213" y="315"/>
+    <use href="#depot" transform="translate(1118 477) scale(.7)"/>
+    <use href="#copse" x="1148" y="567"/>
+    <use href="#tree" x="1178" y="584"/>
+    <use href="#pallet" transform="translate(1232 541) scale(.55)"/>
+    <use href="#pallet" transform="translate(1254 534) scale(.68)"/>
+    <use href="#tree" x="1356" y="476"/>
+
+    <path d="m289 365 121 60q10 5 0 10l-74 37q-10 5 0 10l184 92L969 346l137 68q10 5 20 0l99-49q10-5 20 0l76 38"
+      stroke="#fa591c" stroke-width="3" stroke-dasharray="6 8"/>
+    <circle cx="289" cy="365" r="7" fill="white" stroke="#fa591c" stroke-width="3"/>
+    <use href="#truck" transform="translate(300 370) scale(.88)"/>
+    <use href="#pin" x="1321" y="403"/>
+  </g>
+</svg>
