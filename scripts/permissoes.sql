@@ -8,6 +8,8 @@ begin
 end $$;
 grant usage on schema admin,prep to metrivo_admin_runtime;
 grant select,insert,update,delete on admin.sessao,admin.convite,admin.limite to metrivo_admin_runtime;
+grant select,insert,update on admin.conta to metrivo_admin_runtime;
+grant select,insert,update,delete on admin.troca_totp to metrivo_admin_runtime;
 grant select,insert,update on admin.autenticador to metrivo_admin_runtime;
 grant select,insert on admin.evento to metrivo_admin_runtime;
 grant select,update(nome,email,estado,drop_habilitado,excluido_em) on admin.fornecedor to metrivo_admin_runtime;
