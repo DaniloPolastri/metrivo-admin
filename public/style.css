@@ -8,14 +8,15 @@
 }
 body {
   margin: 0;
+  background: var(--tema-fundo, #fff);
   font:
     15px/1.45 Geist,
     system-ui,
     sans-serif;
-  color: #191a1b;
-  --line: #e5e5e4;
-  --muted: #65666a;
-  --accent: #ac3806;
+  color: var(--tema-texto, #191a1b);
+  --line: var(--tema-linha, #e5e5e4);
+  --muted: var(--tema-discreto, #65666a);
+  --accent: var(--tema-acao, #ac3806);
   font-variant-numeric: tabular-nums;
 }
 button,
@@ -53,18 +54,18 @@ a {
 }
 button:hover,
 a:hover {
-  background: #eeeeec;
+  background: var(--tema-elevado, #eeeeec);
 }
 .primary {
-  background: #191a1b;
-  color: white;
+  background: var(--tema-acao, #191a1b);
+  color: var(--tema-sobre-acao, white);
   padding: 0 16px;
 }
 .primary:hover {
-  background: #353638;
+  background: var(--tema-acao-hover, #353638);
 }
 :focus-visible {
-  outline: 2px solid #c7450b;
+  outline: 2px solid var(--tema-acao, #c7450b);
   outline-offset: 2px;
 }
 svg {
@@ -107,17 +108,25 @@ small {
   place-items: center;
   min-height: 100svh;
   padding: 24px;
-  background: #f7f7f4 url(/rota-hub.svg) center/min(100%, 1920px) auto no-repeat;
+  background: var(--tema-fundo, #f7f7f4) url(/rota-hub.svg) center/min(100%, 1920px) auto no-repeat;
+}
+[data-theme='dark'] .entrada {
+  background-blend-mode: soft-light;
 }
 .login {
+  position: relative;
   width: min(448px, 100%);
   padding: 40px;
   border-radius: 20px;
-  border: 1px solid #dfdfda;
-  background: white;
+  border: 1px solid var(--tema-linha, #dfdfda);
+  background: var(--tema-painel, white);
   box-shadow:
     0 2px 4px #191a1b05,
     0 12px 36px #191a1b09;
+}
+.login > metrivo-tema {
+  position: absolute;
+  inset: 12px 12px auto auto;
 }
 .login .marca {
   justify-content: center;
@@ -150,11 +159,11 @@ input,
 select {
   font-size: 14px;
   font-weight: 410;
-  background: white;
+  background: var(--tema-painel, white);
   min-width: 0;
   max-width: 100%;
   height: 42px;
-  border: 1px solid #cfcfcc;
+  border: 1px solid var(--tema-controle, #cfcfcc);
   border-radius: 8px;
   padding: 0 12px;
 }
@@ -179,7 +188,7 @@ fieldset label {
 input[type='checkbox'] {
   width: 18px;
   height: 18px;
-  accent-color: #b83d0b;
+  accent-color: var(--tema-acao, #b83d0b);
   margin: 0;
 }
 .painel {
@@ -198,7 +207,7 @@ aside {
   flex-direction: column;
   gap: 24px;
   padding: 0 16px 20px;
-  background: #f8f8f7;
+  background: var(--tema-lateral, #f8f8f7);
   border-right: 1px solid var(--line);
   overflow: auto;
 }
@@ -219,19 +228,19 @@ nav a {
   border-radius: 10px;
   font-weight: 470;
   letter-spacing: -0.01em;
-  color: #505154;
+  color: var(--tema-secundario, #505154);
   min-height: 44px;
 }
 nav a[aria-current] {
-  background: white;
-  color: #191a1b;
+  background: var(--tema-painel, white);
+  color: var(--tema-texto, #191a1b);
   font-weight: 560;
   box-shadow:
     0 1px 3px #1717170d,
     0 0 0 1px #18181512;
 }
 nav a[aria-current] svg {
-  color: #d7440a;
+  color: var(--tema-acao, #d7440a);
 }
 .conta {
   margin-top: auto;
@@ -255,8 +264,8 @@ nav a[aria-current] svg {
   text-align: center;
   line-height: 36px;
   font-size: 13px;
-  background: #e9e8e6;
-  color: #444;
+  background: var(--tema-elevado, #e9e8e6);
+  color: var(--tema-secundario, #444);
   border-radius: 50%;
 }
 header {
@@ -267,9 +276,13 @@ header {
   justify-content: space-between;
 }
 header span {
+  margin-left: auto;
   font-size: 13px;
   font-weight: 420;
   color: var(--muted);
+}
+.conta metrivo-tema {
+  display: none;
 }
 .painel main {
   padding: 32px var(--space);
@@ -277,6 +290,13 @@ header span {
   width: 100%;
   margin: 0 auto;
   align-self: start;
+}
+.painel header,
+.painel .vazio {
+  background: var(--tema-painel, transparent);
+}
+[data-theme='dark'] input::placeholder {
+  color: var(--muted);
 }
 .linha {
   justify-content: space-between;
@@ -332,7 +352,7 @@ select {
   padding-block: 12px;
   color: var(--muted);
   font-size: 13px;
-  background: #f8f8f7;
+  background: var(--tema-lateral, #f8f8f7);
   font-weight: 500;
 }
 .item,
@@ -340,31 +360,31 @@ select {
   border-top: 1px solid var(--line);
 }
 .item:hover {
-  background: #fafaf9;
+  background: var(--tema-elevado, #fafaf9);
 }
 .item:focus-visible {
   outline-offset: -3px;
 }
 .item svg {
-  color: #777;
+  color: var(--tema-discreto, #777);
 }
 .badge {
-  background: #fff2e9;
-  color: #9d390a;
+  background: var(--tema-laranja-suave, #fff2e9);
+  color: var(--tema-acao, #9d390a);
   border-radius: 6px;
   padding: 4px 8px;
   font-size: 12px;
   justify-self: start;
 }
 .Ativo {
-  background: #e3f5ec;
-  color: #17624b;
+  background: var(--tema-verde-suave, #e3f5ec);
+  color: var(--tema-verde, #17624b);
 }
 .Bloqueado,
 .Convite,
 .erro {
-  background: #fff1ef;
-  color: #962f1e;
+  background: var(--tema-vermelho-suave, #fff1ef);
+  color: var(--tema-vermelho, #962f1e);
 }
 .vazio {
   text-align: center;
@@ -392,6 +412,7 @@ main > p {
   font-size: 13px;
 }
 dialog {
+  background: var(--tema-painel, #fff);
   border-radius: 16px;
   border: 1px solid var(--line);
   padding: 24px;
@@ -400,7 +421,7 @@ dialog {
   overflow-wrap: anywhere;
 }
 dialog::backdrop {
-  background: #191a1b55;
+  background: var(--tema-sobreposicao, #191a1b55);
 }
 dialog .linha {
   margin-bottom: 20px;
@@ -454,10 +475,10 @@ dialog h2 {
   font-size: 13px;
 }
 [data-acao='excluir'] {
-  color: #a2291e;
+  color: var(--tema-vermelho, #a2291e);
 }
 .primary.perigo {
-  background: #a2291e;
+  background: var(--tema-vermelho, #a2291e);
 }
 [aria-busy='true'] button {
   opacity: 0.6;
@@ -477,8 +498,8 @@ dialog h2 {
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: #191a1b;
-  color: white;
+  background: var(--tema-acao, #191a1b);
+  color: var(--tema-sobre-acao, white);
   font-size: 14px;
   width: max-content;
   max-width: 90vw;
@@ -519,6 +540,9 @@ dialog h2 {
   .conta div,
   header {
     display: none;
+  }
+  .conta metrivo-tema {
+    display: inline-flex;
   }
   .painel main {
     padding: 24px 16px;

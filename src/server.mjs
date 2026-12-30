@@ -9,6 +9,8 @@ const arquivos = new Map([
   ['/', ['index.html', 'text/html']],
   ['/ativar', ['index.html', 'text/html']],
   ['/app.js', ['app.js', 'text/javascript']],
+  ['/tema.js', ['tema.js', 'text/javascript']],
+  ['/tema.css', ['tema.css', 'text/css']],
   ['/style.css', ['style.css', 'text/css']],
   ['/m.svg', ['m.svg', 'image/svg+xml']],
   ['/rota-hub.svg', ['rota-hub.svg', 'image/svg+xml']],
