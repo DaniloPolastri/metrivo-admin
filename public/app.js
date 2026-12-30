@@ -63,7 +63,7 @@ function login(codigo, email = '', avisoLogin = '') {
   modal.close()
   modal.replaceChildren()
   app.className = 'entrada'
-  app.innerHTML = `<main class="login">${marca}
+  app.innerHTML = `<main class="login"><metrivo-tema></metrivo-tema>${marca}
     <h1>${codigo ? 'Defina sua senha' : 'Metrivo Admin'}</h1>
     <p>${codigo ? 'Use de 12 a 128 caracteres para acessar o Hub.' : esc(avisoLogin || 'Acesso exclusivo da administração')}</p>
     <form>${codigo ? '' : campoEmail(email)}
@@ -80,7 +80,7 @@ function login(codigo, email = '', avisoLogin = '') {
       if (d.senha !== d.confirmar) throw Error('As senhas precisam ser iguais.')
       const { hub } = await api('ativar', { codigo, senha: d.senha })
       app.querySelector('main').innerHTML =
-        marca +
+        '<metrivo-tema></metrivo-tema>' + marca +
         `<h1>Senha definida</h1><p>Entre com seu e-mail e a nova senha.</p><a class="primary" href="${esc(hub)}">Entrar no Hub</a>`
     } else {
       await api('entrar', d)
@@ -115,8 +115,9 @@ function pagina() {
     <a href="#historico" ${ativo(historico)}>${icon('historico')}Histórico</a>
     <a href="#configuracoes" ${ativo(configuracoes)}>${icon('senha')}Configurações</a></nav>
     <div class="conta"><span class="avatar">${esc(dados.email[0].toUpperCase())}</span><div>Administrador<small>${esc(dados.email)}</small></div>
+    <metrivo-tema></metrivo-tema>
     <button data-acao="sair" aria-label="Sair" title="Sair">${icon('sair')}</button></div>
-    </aside><header>Metrivo Admin<span>${icon('data')}${datas(Date.now(), { dateStyle: 'long' })}</span></header>
+    </aside><header>Metrivo Admin<span>${icon('data')}${datas(Date.now(), { dateStyle: 'long' })}</span><metrivo-tema></metrivo-tema></header>
     <main>${
       configuracoes
         ? segurancaHtml()
